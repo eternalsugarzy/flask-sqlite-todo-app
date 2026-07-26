@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>To-Do App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>To-Do App</h1>
+
+    <!-- form tambah task -->
+    <form action="{{ url_for('add') }}" method="post" class="add-form">
+      <input type="text" name="title" placeholder="Task baru..." required autofocus>
+      <button type="submit">Tambah</button>
+    </form>
+
+    <ul class="task-list">
+      {% for task in tasks %}
+      <li class="{{ 'done' if task['done'] else '' }}">
+        <!-- toggle selesai -->
+        <form action="{{ url_for('toggle', task_id=task['id']) }}" method="post" class="inline">
+          <button type="submit" class="checkbox">{{ '✅' if task['done'] else '⬜' }}</button>
+        </form>
+
+        <!-- edit judul -->
+        <form action="{{ url_for('edit', task_id=task['id']) }}" method="post" class="inline edit-form">
+          <input type="text" name="title" value="{{ task['title'] }}">
+          <button type="submit">Simpan</button>
+        </form>
+
+        <!-- hapus task -->
+        <form action="{{ url_for('delete', task_id=task['id']) }}" method="post" class="inline">
+          <button type="submit" class="delete">Hapus</button>
+        </form>
+      </li>
+      {% else %}
+      <li class="empty">Belum ada task. Tambahkan satu di atas!</li>
+      {% endfor %}
+    </ul>
+  </main>
+</body>
+</html>

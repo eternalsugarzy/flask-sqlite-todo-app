@@ -1,0 +1,19 @@
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# SQLite database (data lokal, tidak perlu di-commit)
+*.db
+*.sqlite3
+
+# Env vars / secrets
+.env
+
+# Editor / OS
+.vscode/
+.DS_Store
