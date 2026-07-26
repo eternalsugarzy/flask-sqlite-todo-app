@@ -17,21 +17,23 @@ Project harian ke-11 dari challenge **100 Days 100 Projects**. Aplikasi to-do li
 
 ## Cara Install
 
-1. Pastikan **Python 3** sudah terinstall (`python --version`).
+> Catatan: di Windows, kalau command `python` tidak dikenali tapi Python sudah terinstall, pakai `py` (Python Launcher) sebagai gantinya — itu yang dipakai di panduan ini.
+
+1. Pastikan **Python 3** sudah terinstall (`py --version`).
 2. (Opsional tapi disarankan) buat virtual environment supaya dependency tidak bentrok dengan project lain:
    ```
-   python -m venv venv
+   py -m venv venv
    venv\Scripts\activate
    ```
 3. Install dependency:
    ```
-   pip install -r requirements.txt
+   py -m pip install -r requirements.txt
    ```
 
 ## Cara Menjalankan
 
 ```
-python app.py
+py app.py
 ```
 
 Buka browser ke **http://127.0.0.1:5000**.
